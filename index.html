@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realistic Night City Scene</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" id="favicon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAP5JREFUOE+NkjEOwjAMRd8nprLkAlyAA3AHds7AxE0qkdgKFu7QsXABJETVlQGpUtWWJf/ixP95JHYBjA7g3vsLgA/AJYBzzi211p8EiAhmdgTQJmkppQfgoy9prX8A3JJSugE49QXOuQ3Aoy9orXcAb5VSs9aaA3gAeE5hZgeAmwPQ3f2mlHoAuPQC7/0FwCUpJev9PwDOue6c89J73wB0ANcJiAhmdgRwS0rJev8PgHNuqbX+JNBFKaUB6JK0lNIDOExQSukB7FJKdgA7gE8XENEO4JBSsgPYATwBvLr71jnn1lrrNYBzzi211p8EiAhmdgTQJmkppQfgoy/pP8x/ATj3f3yNAAAAAElFTkSuQmCC">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Loading Night City...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Scene Container -->
+    <div class="scene-container" id="sceneContainer">
+        <!-- Particle Background -->
+        <div class="particles" id="particles"></div>
+        
+        <!-- Sky and Atmosphere -->
+        <div class="sky-container">
+            <!-- Sky Gradient -->
+            <div class="sky-gradient"></div>
+            
+            <!-- Stars Field -->
+            <div class="stars-field" id="starsField"></div>
+            
+            <!-- Moon -->
+            <div class="moon-container" data-aos="fade-in" data-aos-delay="500">
+                <div class="moon">
+                    <div class="moon-surface">
+                        <div class="crater crater-1"></div>
+                        <div class="crater crater-2"></div>
+                        <div class="crater crater-3"></div>
+                    </div>
+                    <div class="moon-glow"></div>
+                </div>
+            </div>
+            
+            <!-- Clouds -->
+            <div class="clouds-container">
+                <div class="cloud cloud-1" data-aos="fade-right" data-aos-delay="1000"></div>
+                <div class="cloud cloud-2" data-aos="fade-left" data-aos-delay="1200"></div>
+                <div class="cloud cloud-3" data-aos="fade-right" data-aos-delay="1400"></div>
+                <div class="cloud cloud-4" data-aos="fade-left" data-aos-delay="1600"></div>
+            </div>
+            
+            <!-- Birds -->
+            <div class="birds-container">
+                <div class="bird bird-1" data-aos="fade-in" data-aos-delay="2000">
+                    <div class="bird-body"></div>
+                    <div class="bird-wings">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+                </div>
+                <div class="bird bird-2" data-aos="fade-in" data-aos-delay="2500">
+                    <div class="bird-body"></div>
+                    <div class="bird-wings">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+                </div>
+                <div class="bird bird-3" data-aos="fade-in" data-aos-delay="3000">
+                    <div class="bird-body"></div>
+                    <div class="bird-wings">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+                </div>
+                <div class="bird bird-4" data-aos="fade-in" data-aos-delay="3200">
+                    <div class="bird-body"></div>
+                    <div class="bird-wings">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+                </div>
+                <div class="bird bird-5" data-aos="fade-in" data-aos-delay="3400">
+                    <div class="bird-body"></div>
+                    <div class="bird-wings">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- City Skyline -->
+        <div class="city-skyline" data-aos="fade-up" data-aos-delay="800">
+            <!-- Background Buildings -->
+            <div class="building building-bg building-1">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-2">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-3">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-4">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-5">
+                <div class="building-lights"></div>
+            </div>
+            <!-- Additional Buildings -->
+            <div class="building building-bg building-6">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-7">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-8">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-9">
+                <div class="building-lights"></div>
+            </div>
+            <div class="building building-bg building-10">
+                <div class="building-lights"></div>
+            </div>
+        </div>
+        
+        <!-- Street Level -->
+        <div class="street-level">
+            <!-- Street Surface -->
+            <div class="street-surface" data-aos="fade-up" data-aos-delay="600">
+                <div class="asphalt-texture"></div>
+                <div class="street-markings">
+                    <div class="lane-divider"></div>
+                    <div class="crosswalk">
+                        <div class="crosswalk-stripe"></div>
+                        <div class="crosswalk-stripe"></div>
+                        <div class="crosswalk-stripe"></div>
+                        <div class="crosswalk-stripe"></div>
+                        <div class="crosswalk-stripe"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cars -->
+            <div class="cars-container">
+                <div class="car car-1" data-aos="fade-in" data-aos-delay="2000">
+                    <div class="car-body">
+                        <div class="car-roof"></div>
+                        <div class="car-windshield"></div>
+                        <div class="car-windows">
+                            <div class="window window-front"></div>
+                            <div class="window window-back"></div>
+                        </div>
+                        <div class="car-lights">
+                            <div class="headlight headlight-left"></div>
+                            <div class="headlight headlight-right"></div>
+                            <div class="taillight taillight-left"></div>
+                            <div class="taillight taillight-right"></div>
+                        </div>
+                    </div>
+                    <div class="car-wheels">
+                        <div class="wheel wheel-front"></div>
+                        <div class="wheel wheel-back"></div>
+                    </div>
+                    <div class="car-shadow"></div>
+                </div>
+                
+                <div class="car car-2" data-aos="fade-in" data-aos-delay="2500">
+                    <div class="car-body">
+                        <div class="car-roof"></div>
+                        <div class="car-windshield"></div>
+                        <div class="car-windows">
+                            <div class="window window-front"></div>
+                            <div class="window window-back"></div>
+                        </div>
+                        <div class="car-lights">
+                            <div class="headlight headlight-left"></div>
+                            <div class="headlight headlight-right"></div>
+                            <div class="taillight taillight-left"></div>
+                            <div class="taillight taillight-right"></div>
+                        </div>
+                    </div>
+                    <div class="car-wheels">
+                        <div class="wheel wheel-front"></div>
+                        <div class="wheel wheel-back"></div>
+                    </div>
+                    <div class="car-shadow"></div>
+                </div>
+                
+                <div class="car car-3" data-aos="fade-in" data-aos-delay="3000">
+                    <div class="car-body">
+                        <div class="car-roof"></div>
+                        <div class="car-windshield"></div>
+                        <div class="car-windows">
+                            <div class="window window-front"></div>
+                            <div class="window window-back"></div>
+                        </div>
+                        <div class="car-lights">
+                            <div class="headlight headlight-left"></div>
+                            <div class="headlight headlight-right"></div>
+                            <div class="taillight taillight-left"></div>
+                            <div class="taillight taillight-right"></div>
+                        </div>
+                    </div>
+                    <div class="car-wheels">
+                        <div class="wheel wheel-front"></div>
+                        <div class="wheel wheel-back"></div>
+                    </div>
+                    <div class="car-shadow"></div>
+                </div>
+                
+                <!-- Additional Cars -->
+                <div class="car car-4" data-aos="fade-in" data-aos-delay="3500">
+                    <div class="car-body">
+                        <div class="car-roof"></div>
+                        <div class="car-windshield"></div>
+                        <div class="car-windows">
+                            <div class="window window-front"></div>
+                            <div class="window window-back"></div>
+                        </div>
+                        <div class="car-lights">
+                            <div class="headlight headlight-left"></div>
+                            <div class="headlight headlight-right"></div>
+                            <div class="taillight taillight-left"></div>
+                            <div class="taillight taillight-right"></div>
+                        </div>
+                    </div>
+                    <div class="car-wheels">
+                        <div class="wheel wheel-front"></div>
+                        <div class="wheel wheel-back"></div>
+                    </div>
+                    <div class="car-shadow"></div>
+                </div>
+                
+                <div class="car car-5" data-aos="fade-in" data-aos-delay="4000">
+                    <div class="car-body">
+                        <div class="car-roof"></div>
+                        <div class="car-windshield"></div>
+                        <div class="car-windows">
+                            <div class="window window-front"></div>
+                            <div class="window window-back"></div>
+                        </div>
+                        <div class="car-lights">
+                            <div class="headlight headlight-left"></div>
+                            <div class="headlight headlight-right"></div>
+                            <div class="taillight taillight-left"></div>
+                            <div class="taillight taillight-right"></div>
+                        </div>
+                    </div>
+                    <div class="car-wheels">
+                        <div class="wheel wheel-front"></div>
+                        <div class="wheel wheel-back"></div>
+                    </div>
+                    <div class="car-shadow"></div>
+                </div>
+                
+                <div class="car car-6" data-aos="fade-in" data-aos-delay="4500">
+                    <div class="car-body">
+                        <div class="car-roof"></div>
+                        <div class="car-windshield"></div>
+                        <div class="car-windows">
+                            <div class="window window-front"></div>
+                            <div class="window window-back"></div>
+                        </div>
+                        <div class="car-lights">
+                            <div class="headlight headlight-left"></div>
+                            <div class="headlight headlight-right"></div>
+                            <div class="taillight taillight-left"></div>
+                            <div class="taillight taillight-right"></div>
+                        </div>
+                    </div>
+                    <div class="car-wheels">
+                        <div class="wheel wheel-front"></div>
+                        <div class="wheel wheel-back"></div>
+                    </div>
+                    <div class="car-shadow"></div>
+                </div>
+            </div>
+            
+            <!-- Street Lights -->
+            <div class="streetlights-container">
+                <div class="streetlight streetlight-1" data-aos="fade-up" data-aos-delay="1200">
+                    <div class="light-pole">
+                        <div class="pole-base"></div>
+                        <div class="pole-shaft"></div>
+                        <div class="pole-joint"></div>
+                    </div>
+                    <div class="light-fixture">
+                        <div class="light-housing"></div>
+                        <div class="light-bulb"></div>
+                        <div class="light-cone"></div>
+                    </div>
+                </div>
+                <div class="streetlight streetlight-2" data-aos="fade-up" data-aos-delay="1400">
+                    <div class="light-pole">
+                        <div class="pole-base"></div>
+                        <div class="pole-shaft"></div>
+                        <div class="pole-joint"></div>
+                    </div>
+                    <div class="light-fixture">
+                        <div class="light-housing"></div>
+                        <div class="light-bulb"></div>
+                        <div class="light-cone"></div>
+                    </div>
+                </div>
+                <div class="streetlight streetlight-3" data-aos="fade-up" data-aos-delay="1600">
+                    <div class="light-pole">
+                        <div class="pole-base"></div>
+                        <div class="pole-shaft"></div>
+                        <div class="pole-joint"></div>
+                    </div>
+                    <div class="light-fixture">
+                        <div class="light-housing"></div>
+                        <div class="light-bulb"></div>
+                        <div class="light-cone"></div>
+                    </div>
+                </div>
+                <!-- Additional Street Lights -->
+                <div class="streetlight streetlight-4" data-aos="fade-up" data-aos-delay="1800">
+                    <div class="light-pole">
+                        <div class="pole-base"></div>
+                        <div class="pole-shaft"></div>
+                        <div class="pole-joint"></div>
+                    </div>
+                    <div class="light-fixture">
+                        <div class="light-housing"></div>
+                        <div class="light-bulb"></div>
+                        <div class="light-cone"></div>
+                    </div>
+                </div>
+                <div class="streetlight streetlight-5" data-aos="fade-up" data-aos-delay="2000">
+                    <div class="light-pole">
+                        <div class="pole-base"></div>
+                        <div class="pole-shaft"></div>
+                        <div class="pole-joint"></div>
+                    </div>
+                    <div class="light-fixture">
+                        <div class="light-housing"></div>
+                        <div class="light-bulb"></div>
+                        <div class="light-cone"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- People and Life -->
+        <div class="people-container">
+            <!-- People coming from the left -->
+            <div class="person walking-person person-1" data-aos="fade-in" data-aos-delay="1500">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-2" data-aos="fade-in" data-aos-delay="1700">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-3" data-aos="fade-in" data-aos-delay="1900">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-4" data-aos="fade-in" data-aos-delay="2100">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-5" data-aos="fade-in" data-aos-delay="2300">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-6" data-aos="fade-in" data-aos-delay="2500">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-7" data-aos="fade-in" data-aos-delay="2700">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-8" data-aos="fade-in" data-aos-delay="2900">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-9" data-aos="fade-in" data-aos-delay="3100">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-10" data-aos="fade-in" data-aos-delay="3300">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <!-- Additional People -->
+            <div class="person walking-person person-11" data-aos="fade-in" data-aos-delay="3500">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-12" data-aos="fade-in" data-aos-delay="3700">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-13" data-aos="fade-in" data-aos-delay="3900">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-14" data-aos="fade-in" data-aos-delay="4100">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+            
+            <div class="person walking-person person-15" data-aos="fade-in" data-aos-delay="4300">
+                <div class="person-silhouette">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arms">
+                        <div class="arm arm-left"></div>
+                        <div class="arm arm-right"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left"></div>
+                        <div class="leg leg-right"></div>
+                    </div>
+                </div>
+                <div class="person-shadow"></div>
+            </div>
+        </div>
+        
+        <!-- Atmospheric Effects -->
+        <div class="atmospheric-effects">
+            <div class="fog-layer fog-1"></div>
+            <div class="fog-layer fog-2"></div>
+            <div class="light-rays">
+                <div class="ray ray-1"></div>
+                <div class="ray ray-2"></div>
+                <div class="ray ray-3"></div>
+            </div>
+        </div>
+        
+        <!-- Interactive Controls -->
+        <div class="controls-panel" id="controlsPanel">
+            <div class="control-button" id="timeControlBtn" title="Toggle Day/Night">
+                <i class="fas fa-sun"></i>
+            </div>
+            <div class="control-button" id="soundControlBtn" title="Toggle Ambient Sounds">
+                <i class="fas fa-volume-up"></i>
+            </div>
+            <div class="control-button" id="resetControlBtn" title="Reset Scene">
+                <i class="fas fa-refresh"></i>
+            </div>
+        </div>
+        
+        <!-- Info Panel -->
+        <div class="info-panel" id="infoPanel">
+            <div class="info-content">
+                <div class="current-time" id="currentTime"></div>
+                <div class="scene-stats" id="sceneStats">
+                    <span>Temperature: 18°C</span>
+                    <span>Humidity: 65%</span>
+                    <span>Wind: 5 km/h</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
